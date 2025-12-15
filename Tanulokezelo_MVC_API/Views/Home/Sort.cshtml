@@ -1,0 +1,29 @@
+﻿@model StudentDTO2
+
+<h2>Kereses Átlag Alapján</h2>
+<form  method="post">
+    <input asp-for="@Model.Feltetel" type="number" step="0.01" class="form-control" placeholder="3.5"/> <br />
+    <button type="submit" class = "btn btn-success">Szűrés</button>
+</form>
+
+<table class="table-striped mt-3 table">
+    <thead>
+        <tr>
+            <th>OM azonosító</th>
+            <th>Név</th>
+            <th>Kor</th>
+            <th>Átlag</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var tanulo in Model.Students)
+        {
+            <tr>
+                <td>@tanulo.OMazonosito</td>
+                <td>@tanulo.Nev</td>
+                <td>@tanulo.EletKor</td>
+                <td>@tanulo.Atlag</td>
+            </tr>
+        }
+    </tbody>
+</table>
